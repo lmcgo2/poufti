@@ -39,13 +39,16 @@ def compile_relational_data(local_cell_registry: list, mapped_spots_df: pd.DataF
         if not c.is_valid:
             continue
 
+        offset = np.array([c.x_offset, c.y_offset])
+        mesh_global = c.mesh_grid + offset if c.mesh_grid is not None else None
+        
         cell_records.append({
             'phase_id': c.phase_id,
             'cell_id': c.cell_id,
             'cell_area': c.global_polygon.area if c.global_polygon else None,
             'cell_length': c.length,
             'cell_polygon_wkt': c.global_polygon.wkt if c.global_polygon else None,
-            'mesh_grid': json.dumps(c.mesh_grid.tolist()) if c.mesh_grid is not None else None,
+            'mesh_grid': json.dumps(np.round(mesh_global, 3).tolist()) if mesh_global is not None else None,
             'valid': c.is_valid
         })
         
