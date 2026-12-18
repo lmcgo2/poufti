@@ -41,7 +41,9 @@ initialize_laptrack_object:
 1. Login to ICRN, and start session with:
    - environment: `Jupyter - PyTorch`
    - resource: `H200 141GB VRAM GPU, 10CPU/32GB`
-2. Open the terminal, and run the following command to install Poufti: `pip install git+https://github.com/lmcgo2/poufti.git`
+2. Open the terminal, and create a virtual environment by running the following command: `conda create poufti_env`
+3. Activate the virtual environment with `conda activate poufti_env`
+2. Install Poufti: `pip install git+https://github.com/lmcgo2/poufti.git`
 3. Using the command line, navigate to the poufti file (ex. `cd ~/poufti`)
 4. In your command line, run `pip install poufti -e .`
 
